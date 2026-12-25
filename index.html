@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOBLECHEATS • Gerador de Keys</title>
+  <style>
+    :root {
+      --bg: #08090f;
+      --panel: #10121d;
+      --panel-2: #171a29;
+      --border: #272c44;
+      --text: #f3f4fa;
+      --muted: #9aa0bd;
+      --accent: #a855f7;
+      --gold: #f5c666;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #18142b 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 32px rgba(0,0,0,.35);
+    }
+    .top {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: space-between; align-items: center;
+    }
+    h1 { margin: 0; font-size: 20px; color: var(--gold); letter-spacing: .5px; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .badge {
+      background: #231738; border: 1px solid var(--accent);
+      color: #e9d5ff; padding: 6px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stat {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat .k { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .stat .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    input, select, button {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 11px 12px;
+      font-size: 14px;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 700;
+      background: linear-gradient(135deg, #7e22ce, #a855f7);
+      border: none;
+    }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    button.gold { background: linear-gradient(135deg, #b45309, #f5c666); color: #12100a; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .row > * { flex: 1 1 180px; }
+    .rank-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--panel-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 14px;
+    }
+    .result-box {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .key-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #0b0d14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      word-break: break-all;
+    }
+    .copy-btn { width: auto; padding: 8px 14px; font-size: 12px; flex-shrink: 0; }
+    .msg { margin-top: 10px; font-size: 13px; color: var(--gold); min-height: 18px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- TELA DE ACESSO -->
+    <div id="loginCard" class="card">
+      <h1>NOBLECHEATS • ACESSO PROTEGIDO</h1>
+      <div class="sub">Informe o <b>Acesso</b> e a <b>Senha</b>.</div>
+      <div class="row">
+        <div>
+          <label for="accessInput">Acesso</label>
+          <input id="accessInput" type="text" autocomplete="username" placeholder="Digite o acesso" />
+        </div>
+        <div>
+          <label for="passwordInput">Senha</label>
+          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Digite a senha" />
+        </div>
+      </div>
+      <div class="row">
+        <button id="btnEnter">Acessar Gerador</button>
+      </div>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+
+    <!-- PAINEL PRINCIPAL (SEM BOTÃO SAIR) -->
+    <div id="appCard" class="hidden">
+      <div class="card top">
+        <div>
+          <h1>NOBLECHEATS • GERADOR</h1>
+          <div class="sub">Conta travada na sessão • Contador N salvo no aparelho.</div>
+        </div>
+        <span id="roleBadge" class="badge">CONTA • N</span>
+      </div>
+
+      <div class="card">
+        <div class="grid">
+          <div class="stat"><div class="k">Meu (N) • Hoje</div><div id="statMyToday" class="v">0</div></div>
+          <div class="stat"><div class="k">Meu (N) • Todos os dias</div><div id="statMyTotal" class="v">0</div></div>
+          <div class="stat"><div class="k">Data Local</div><div id="statDate" class="v" style="font-size:16px;">-</div></div>
+        </div>
+        <div id="rankBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <div>
+            <label for="tierSelect">Plano da Key</label>
+            <select id="tierSelect">
+              <option value="1D">1D (1 Dia)</option>
+              <option value="10D">10D (10 Dias)</option>
+              <option value="30D">30D (30 Dias)</option>
+              <option value="PERM">PERM (Permanente)</option>
+            </select>
+          </div>
+          <div>
+            <label for="qtyInput">Quantidade</label>
+            <input id="qtyInput" type="number" min="1" max="50" value="1" />
+          </div>
+        </div>
+        <div class="row">
+          <button id="btnGenerate" class="gold">Gerar Keys</button>
+        </div>
+        <div id="appMsg" class="msg"></div>
+        <div id="resultBox" class="result-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "NOBLE_KEYGEN_STATE_V6";
+    const AUTH_KEY = "NOBLE_AUTH_GUARD_V1";
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+
+    async function sha256(text) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    const CREDENTIALS = {
+      "SOUZA":   { role: "SUP-SOUZA",        pass: "SUP-SOUZA" },
+      "ALISSON": { role: "NOBLECHEATS-DONO", pass: "NOBLECHEATS-DONO" }
+    };
+
+    function getGuard() {
+      try {
+        return JSON.parse(sessionStorage.getItem(AUTH_KEY) || '{"fails":0,"until":0}');
+      } catch (_) {
+        return { fails: 0, until: 0 };
+      }
+    }
+
+    function setGuard(g) {
+      sessionStorage.setItem(AUTH_KEY, JSON.stringify(g));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            used: parsed.used || {},
+            countsTotal: { N: parsed.countsTotal?.N || 0 },
+            countsByDay: parsed.countsByDay || {}
+          };
+        }
+      } catch (_) {}
+      return { used: {}, countsTotal: { N: 0 }, countsByDay: {} };
+    }
+
+    let state = loadState();
+    let authenticated = false;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getDayCount(day) {
+      return state.countsByDay[day]?.N || 0;
+    }
+
+    function randHex(len) {
+      const chars = "0123456789ABCDEF";
+      let out = "";
+      for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    function renderStats() {
+      const day = todayStr();
+      const myToday = getDayCount(day);
+      document.getElementById("statDate").textContent = day;
+      document.getElementById("statMyToday").textContent = myToday;
+      document.getElementById("statMyTotal").textContent = state.countsTotal.N;
+      document.getElementById("rankBox").innerHTML =
+        `<div class="rank-item"><span><b>N</b> (seu contador)</span><span>Hoje: <b>${myToday}</b> • Todos os dias: <b>${state.countsTotal.N}</b></span></div>`;
+    }
+
+    function tickLock() {
+      const g = getGuard();
+      const now = Date.now();
+      const btn = document.getElementById("btnEnter");
+      if (g.until > now) {
+        const sec = Math.ceil((g.until - now) / 1000);
+        btn.disabled = true;
+        document.getElementById("loginMsg").textContent = `Conta bloqueada temporariamente. Aguarde ${sec}s.`;
+      } else {
+        btn.disabled = false;
+      }
+    }
+    setInterval(tickLock, 500);
+
+    document.getElementById("btnEnter").addEventListener("click", async () => {
+      const guard = getGuard();
+      if (guard.until > Date.now()) { tickLock(); return; }
+
+      const access = document.getElementById("accessInput").value.trim().toUpperCase();
+      const pass = document.getElementById("passwordInput").value.trim();
+      const entry = CREDENTIALS[access];
+
+      if (!entry) {
+        guard.fails += 1;
+        if (guard.fails >= 5) {
+          const mult = Math.min(8, Math.pow(2, guard.fails - 5));
+          guard.until = Date.now() + 30000 * mult;
+        }
+        setGuard(guard);
+        document.getElementById("loginMsg").textContent = "Acesso ou senha inválidos.";
+        tickLock();
+        return;
+      }
+
+      const [inputHash, expectedHash] = await Promise.all([sha256(pass), sha256(entry.pass)]);
+      if (inputHash !== expectedHash) {
+        guard.fails += 1;
+        if (guard.fails >= 5) {
+          const mult = Math.min(8, Math.pow(2, guard.fails - 5));
+          guard.until = Date.now() + 30000 * mult;
+        }
+        setGuard(guard);
+        document.getElementById("loginMsg").textContent = "Acesso ou senha inválidos.";
+        tickLock();
+        return;
+      }
+
+      setGuard({ fails: 0, until: 0 });
+      authenticated = true;
+      document.getElementById("passwordInput").value = "";
+      document.getElementById("loginMsg").textContent = "";
+      document.getElementById("roleBadge").textContent = `${entry.role} • N`;
+      document.getElementById("loginCard").classList.add("hidden");
+      document.getElementById("appCard").classList.remove("hidden");
+      renderStats();
+    });
+
+    document.getElementById("btnGenerate").addEventListener("click", () => {
+      if (!authenticated) return;
+      const tier = document.getElementById("tierSelect").value;
+      const qty = Math.max(1, Math.min(50, parseInt(document.getElementById("qtyInput").value || "1", 10)));
+      const day = todayStr();
+
+      const created = [];
+      for (let i = 0; i < qty; i++) {
+        let code;
+        do {
+          code = `NOBLE-${tier}-${randHex(4)}-${randHex(4)}-${randHex(4)}`;
+        } while (state.used[code]);
+        state.used[code] = tier;
+        created.push(code);
+      }
+
+      state.countsTotal.N = (state.countsTotal.N || 0) + qty;
+      state.countsByDay[day] = { N: getDayCount(day) + qty };
+      saveState();
+      renderStats();
+
+      const box = document.getElementById("resultBox");
+      box.innerHTML = "";
+      created.forEach(code => {
+        const card = document.createElement("div");
+        card.className = "key-card";
+        card.innerHTML = `<span>${code}</span><button class="copy-btn" data-key="${code}">Copiar</button>`;
+        box.appendChild(card);
+      });
+
+      box.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          navigator.clipboard?.writeText(btn.dataset.key);
+          btn.textContent = "Copiado";
+          document.getElementById("appMsg").textContent = "Copiado: " + btn.dataset.key;
+        });
+      });
+
+      document.getElementById("appMsg").textContent = `${qty} key(s) ${tier} gerada(s).`;
+    });
+  </script>
+</body>
+</html>
